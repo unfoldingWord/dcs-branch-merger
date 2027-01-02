@@ -11,6 +11,13 @@ To run locally:
 3. run: `npm run start`
 4. point browser to `localhost:6060`
 
+To run the tests:
+
+1. install dependencies: `yarn install`
+2. run: `yarn test`
+
+The tests do not contact DCS. They run against the recorded responses in `test/fixtures`.
+
 
 You must supply values server, owner, repo, userName, userBranch, and tokenid.
 Some sample values are hardcoded, but not the token.
