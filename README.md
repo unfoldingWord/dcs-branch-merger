@@ -2,7 +2,7 @@
 A package for merging branches with the DCS API.
 
 
-Demo: https://unfoldingword.github.io/dcs-branch-merger/
+Demo: [https://unfoldingword.github.io/dcs-branch-merger/](https://dcs-branch-merger.netlify.app/)
 
 To run locally:
 
