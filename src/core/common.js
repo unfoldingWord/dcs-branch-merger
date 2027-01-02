@@ -34,12 +34,12 @@ export async function getUserJson({
   // console.log("getUserJson res.Status: ", res.status)
   switch (res.status) {
     case 401:
-      console.error(`getUserJson() http error: res.status=${res.status}`, server, tokenid)
+      console.error(`getUserJson() http error: res.status=${res.status}`, server)
       throw Error("invalid token")
     case 200:
       return await res.json()
     default:
-      console.error(`getUserJson() http error: res.status=${res.status}`, server, tokenid)
+      console.error(`getUserJson() http error: res.status=${res.status}`, server)
       throw Error("unknown error")
   }
 }
@@ -176,7 +176,6 @@ export async function mergePullRequest({
     Status on success is a 201
   */
   if ( prBody && prBody !== "" ) {
-    console.log("Updating PR with description:", prBody)
     const uri = server + '/' + Path.join(apiPath, 'repos', owner, repo, 'pulls', `${prNum}`)
     let res = {}
     try {
@@ -224,7 +223,7 @@ export async function getContentsSha({
     const cJson = await res.json();
     sha = cJson.sha
   } catch (e) {
-    console.log("getContentsSha() error:", e)
+    console.error("getContentsSha() error:", e)
     sha = null
   }
   return sha

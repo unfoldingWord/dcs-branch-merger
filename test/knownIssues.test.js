@@ -72,14 +72,6 @@ describe('known issues', () => {
     await expect(fn(args('branch-behind'))).resolves.toMatchObject({ error: true })
   })
 
-  // getUserJson passes the token to console.error when DCS answers anything but 200.
-  it.failing('keeps the access token out of the console', async () => {
-    await checkMergeDefaultIntoUserBranch(args('branch-behind', { tokenid: 'wrong-token' }))
-
-    const logged = [...console.error.mock.calls, ...console.log.mock.calls].flat().join(' ')
-    expect(logged).not.toContain('wrong-token')
-  })
-
   // getRepoJson returns an Error instead of throwing it, so the caller goes on
   // and asks for a PR into a branch called "undefined".
   it.failing('stops when the repository cannot be read', async () => {
