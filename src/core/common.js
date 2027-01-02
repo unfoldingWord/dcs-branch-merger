@@ -150,9 +150,9 @@ export async function updatePullRequest({
     Path.join(apiPath, 'repos', owner, repo, 'pulls', `${prNum}`, 'update')
 
   let res_json = {};
-  return await fetch(uri + `?token=${tokenid}`, {
+  return await fetch(uri, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${tokenid}` },
   })
 }
 
@@ -180,9 +180,9 @@ export async function mergePullRequest({
     const uri = server + '/' + Path.join(apiPath, 'repos', owner, repo, 'pulls', `${prNum}`)
     let res = {}
     try {
-      res = await fetch(uri + `?token=${tokenid}`, {
+      res = await fetch(uri, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${tokenid}` },
         body: `{
             "body": "${prBody}"
         }`,
@@ -198,9 +198,9 @@ export async function mergePullRequest({
   // now do the merge
   const uri = server + '/' +
     Path.join(apiPath, 'repos', owner, repo, 'pulls', `${prNum}`, 'merge')
-  return await fetch(uri + `?token=${tokenid}`, {
+  return await fetch(uri, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${tokenid}` },
     body: `{
         "Do": "squash",
         "delete_branch_after_merge": true,

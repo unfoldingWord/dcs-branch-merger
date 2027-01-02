@@ -1,6 +1,6 @@
 This demo is a test of checking for a merge of the user branch into the default branch.
 
-Supply values for `server`, `owner`, `repo`, `userBranch` and `tokenid` or use the defaults.
+Set `tokenid` to your own access token (the README says how to get one on QA). Supply values for `server`, `owner`, `repo` and `userBranch` or use the defaults.
 
 Set `inputsReady = true` when you are ready to check.
 
@@ -18,8 +18,7 @@ function Component() {
       branch-conflicts
   */
   const userBranch = "branch-ahead"
-  // for single org use of the dcs-poc user
-  const tokenid = "c8b93b7ccf7018eee9fec586733a532c5f858cdd" 
+  const tokenid = "YOUR_QA_TOKEN" // replace with your own token, see the README
   // set to true when settings above are ready
   const inputsReady = false 
 
