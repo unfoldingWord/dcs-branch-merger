@@ -1,3 +1,9 @@
+import {
+  checkMergeDefaultIntoUserBranch,
+  checkMergeUserIntoDefaultBranch,
+  mergeDefaultIntoUserBranch,
+  mergeUserIntoDefaultBranch,
+} from '../src'
 import { getPrJsonByUserBranch, checkFilenameUpdateable, getContentsSha } from '../src/core/common'
 import {
   installFakeDcs, args, prFixture, fixture,
@@ -124,5 +130,27 @@ describe('getContentsSha', () => {
     dcs.respond('GET', (call) => call.path.includes('/contents/'), new TypeError('Failed to fetch'))
 
     expect(await shaOf('tn_TIT.tsv', MASTER_SHA)).toBeNull()
+  })
+})
+
+describe('console output', () => {
+  beforeEach(() => { installFakeDcs() })
+
+  it('keeps the access token out of the console', async () => {
+    await checkMergeDefaultIntoUserBranch(args('branch-behind', { tokenid: 'wrong-token' }))
+
+    const logged = [...console.error.mock.calls, ...console.log.mock.calls].flat().join(' ')
+    expect(logged).not.toContain('wrong-token')
+  })
+
+  it.each([
+    ['checkMergeDefaultIntoUserBranch', checkMergeDefaultIntoUserBranch, 'branch-behind'],
+    ['checkMergeUserIntoDefaultBranch', checkMergeUserIntoDefaultBranch, 'branch-ahead'],
+    ['mergeDefaultIntoUserBranch', mergeDefaultIntoUserBranch, 'branch-behind'],
+    ['mergeUserIntoDefaultBranch', mergeUserIntoDefaultBranch, 'branch-ahead'],
+  ])('%s does not emit debug console.log messages', async (name, fn, branch) => {
+    await fn(args(branch, { prDescription: 'Merge description' }))
+
+    expect(console.log).not.toHaveBeenCalled()
   })
 })
