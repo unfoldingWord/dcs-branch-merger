@@ -1,0 +1,18 @@
+{
+  "notFound": {
+    "message": "not found",
+    "url": "https://qa.door43.org/api/swagger"
+  },
+  "fileNotFound": {
+    "message": "object does not exist [id: , rel_path: no_such_file.tsv]",
+    "url": "https://qa.door43.org/api/swagger"
+  },
+  "tokenRequired": {
+    "message": "token is required",
+    "url": "https://qa.door43.org/api/swagger"
+  },
+  "pullRequestAlreadyExists": {
+    "message": "pull request already exists for these targets [id: 11033, issue_id: {number}, head_repo_id: 72307, base_repo_id: 72307, head_branch: {branch}, base_branch: master]",
+    "url": "https://qa.door43.org/api/swagger"
+  }
+}

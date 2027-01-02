@@ -19,7 +19,9 @@
     "deploy": "gh-pages -d styleguide",
     "xpostpublish": "yarn deploy",
     "start": "styleguidist server",
-    "styleguide:build": "styleguidist build"
+    "styleguide:build": "styleguidist build",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "path": "0.12.7"
@@ -37,6 +39,7 @@
     "file-loader": "^4.2.0",
     "gh-pages": "^6.3.0",
     "istanbul-lib-coverage": "^2.0.5",
+    "jest": "^30.5.2",
     "nyc": "^14.1.1",
     "path": "0.12.7",
     "prop-types": "^15.7.2",
