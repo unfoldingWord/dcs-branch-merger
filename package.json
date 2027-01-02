@@ -1,28 +1,30 @@
 {
   "name": "dcs-branch-merger",
   "description": "A package for merging branches through the DCS API.",
-  "version": "1.0.0",
+  "version": "1.4.3",
   "private": false,
   "homepage": "https://unfoldingword.github.io/dcs-branch-merger/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/unfoldingWord/dcs-branch-merger"
+    "url": "git+https://github.com/unfoldingWord/dcs-branch-merger.git"
   },
   "license": "MIT",
   "engines": {
     "node": ">=4"
   },
   "scripts": {
-    "build": "react-scripts build",
+    "build": "build",
     "prepublishOnly": "rm -fr ./dist & babel ./src --out-dir ./dist -s inline",
     "predeploy": "yarn styleguide:build",
     "deploy": "gh-pages -d styleguide",
-    "postpublish": "yarn deploy",
+    "xpostpublish": "yarn deploy",
     "start": "styleguidist server",
-    "styleguide:build": "styleguidist build"
+    "styleguide:build": "styleguidist build",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
-    "dcs-js": "^1.4.1"
+    "path": "0.12.7"
   },
   "devDependencies": {
     "@babel/cli": "^7.5.5",
@@ -35,9 +37,11 @@
     "cross-env": "^6.0.3",
     "css-loader": "^3.2.0",
     "file-loader": "^4.2.0",
-    "gh-pages": "^2.0.1",
+    "gh-pages": "^6.3.0",
     "istanbul-lib-coverage": "^2.0.5",
+    "jest": "^30.5.2",
     "nyc": "^14.1.1",
+    "path": "0.12.7",
     "prop-types": "^15.7.2",
     "react": "^16.9.0",
     "react-dom": "^16.9.0",

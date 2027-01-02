@@ -10,26 +10,21 @@ let sections = [
 		content: 'README.md',
 	},
 	{
-		name: 'TSV String to Table',
-		content: 'src/core/TsvStringToTable.md',
+		name: 'Check Merge of Default Branch into User Branch',
+		content: 'src/core/CheckMergeDefaultIntoUserBranch.md',
 	},
 	{
-		name: 'TSV String to Table with Errors',
-		content: 'src/core/TsvStringToTableWithErrors.md',
+		name: 'Merge Default Branch into User Branch',
+		content: 'src/core/MergeDefaultIntoUserBranch.md',
 	},
 	{
-		name: 'Table to TSV String',
-		content: 'src/core/TableToTsvString.md',
+		name: 'Check Merge of User Branch into Default Branch',
+		content: 'src/core/CheckMergeUserIntoDefaultBranch.md',
 	},
 	{
-		name: 'Table to TSV String with Errors',
-		content: 'src/core/TableToTsvStringWithErrors.md',
+		name: 'Merge User Branch into Default Branch',
+		content: 'src/core/MergeUserIntoDefaultBranch.md',
 	},
-	{
-		name: 'Round Trip Example',
-		content: 'src/core/RoundTrip.md',
-	},
-
 ];
 
 module.exports = {
